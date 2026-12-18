@@ -186,6 +186,12 @@ const SiteTopNav = ({
             <div className={`${navItemBaseClass}__logo`}>
               <OrgLogoIcon className="logo" src={orgLogoURL} />
             </div>
+            <span
+              className={`${navItemBaseClass}__name`}
+              data-text={navItem.name}
+            >
+              {name}
+            </span>
           </Link>
         </li>
       );

@@ -38,7 +38,7 @@ export default (
   const logo = [
     {
       icon: "logo",
-      name: "Home",
+      name: "Dashboard",
       iconName: "logo",
       location: {
         regex: new RegExp(`^${URL_PREFIX}/dashboard`),

@@ -274,8 +274,8 @@ const UserMenu = ({
       width: "auto",
       minWidth: "100%",
       position: "absolute",
-      left: "auto",
-      right: "0",
+      left: "0",
+      right: "auto",
       animation: "fade-in 150ms ease-out",
     }),
     menuList: (provided) => ({

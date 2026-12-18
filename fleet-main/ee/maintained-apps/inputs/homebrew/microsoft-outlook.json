@@ -1,0 +1,9 @@
+{
+  "name": "Microsoft Outlook",
+  "unique_identifier": "com.microsoft.Outlook",
+  "uninstall_script_path": "ee/maintained-apps/inputs/homebrew/scripts/microsoft-outlook-uninstall.sh",
+  "token": "microsoft-outlook",
+  "installer_format": "pkg",
+  "slug": "microsoft-outlook/darwin",
+  "default_categories": ["Developer tools"]
+}

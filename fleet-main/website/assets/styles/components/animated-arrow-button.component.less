@@ -1,0 +1,31 @@
+
+/**
+ * <animated-arrow-button>
+ *
+ * App-wide styles for our animated arrow buttons. The look lives in the
+ * .secondary-button() mixin (mixins-and-variables/buttons.less), which plain-HTML
+ * copies of this button (e.g. in layout.ejs and 404.ejs) share.
+ * The arrow-color and text-color props override the default colors inline.
+ */
+
+[parasails-component='animated-arrow-button'] {
+  .secondary-button();
+  // FUTURE: uncomment this section and add support for multiple button types.
+  // &.secondary {
+  //   [purpose='animated-arrow'] {
+  //     stroke: #FF5C83;
+  //   }
+  // }
+  // &.primary {
+  //   padding: 6px 12px 6px 16px;
+  //   background: #FF5C83;
+  //   border-radius: 18px;
+  //   margin-right: 32px;
+  //   [purpose='button-text'] {
+  //     color: #FFF;
+  //   }
+  //   [purpose='animated-arrow'] {
+  //     stroke: #FFF;
+  //   }
+  // }
+}

@@ -1,0 +1,69 @@
+.targets-input {
+  &__hosts-table {
+    margin-top: $pad-small;
+    // Keeps the loading overlay's z-index inside the table.
+    position: relative;
+    isolation: isolate;
+
+    .delete__cell {
+      text-align: center;
+    }
+
+    .data-error {
+      padding-top: 72px;
+      padding-bottom: 72px;
+      min-height: 225px;
+      display: flex;
+      justify-content: center;
+      border: 1px solid $ui-fleet-black-10;
+      border-radius: $border-radius-large;
+      box-sizing: border-box;
+    }
+  }
+
+  // hack because it's creating unwanted space
+  .table-container {
+    background-color: $core-fleet-white;
+
+    &__header {
+      display: none;
+    }
+    .data-table {
+      &__wrapper {
+        margin: 0;
+        // Border inside the 100% width so the table lines up with the input.
+        box-sizing: border-box;
+      }
+
+      // Properly vertically aligns host issue icon
+      .host-issue {
+        display: inline-flex;
+      }
+    }
+  }
+
+  // Empty loading height matches height of empty and error state
+  .loading-overlay + .data-table__wrapper {
+    .data-table__no-rows {
+      min-height: 225px;
+
+      tbody {
+        min-height: 173px;
+      }
+    }
+  }
+  // End
+
+  .loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: $loading-overlay;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+}

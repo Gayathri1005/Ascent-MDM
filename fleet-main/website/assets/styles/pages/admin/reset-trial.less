@@ -1,0 +1,43 @@
+#reset-trial {
+
+  padding-top: 80px;
+
+  h1 {
+    font-size: 28px;
+    line-height: 38px;
+  }
+  [purpose='form'] {
+    max-width: 480px;
+    input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type='number'] {
+      -moz-appearance: textfield;
+    }
+    label {
+      font-weight: 400;
+      margin-bottom: 4px;
+    }
+    .card {
+      border-radius: 6px;
+    }
+    .card-body {
+      padding: 2em;
+    }
+  }
+  [purpose='cloud-error'] {
+    max-width: fit-content;
+  }
+  [purpose='result'] {
+    border: 1px solid @bg-lt-gray;
+    padding: 4px 6px;
+    border-radius: 4px;
+    position: relative;
+    code {
+      font: @code-font;
+      color: @core-fleet-black;
+    }
+  }
+
+}

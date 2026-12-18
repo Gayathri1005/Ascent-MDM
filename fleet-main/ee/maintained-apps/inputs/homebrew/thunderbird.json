@@ -1,0 +1,9 @@
+{
+  "name": "Thunderbird",
+  "unique_identifier": "org.mozilla.thunderbird",
+  "token": "thunderbird",
+  "installer_format": "dmg",
+  "slug": "thunderbird/darwin",
+  "install_script_path": "ee/maintained-apps/inputs/homebrew/scripts/thunderbird-install.sh",
+  "default_categories": ["Productivity"]
+}

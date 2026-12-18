@@ -1,0 +1,144 @@
+.home-software {
+  position: relative;
+
+  .software-link {
+    img {
+      transform: rotate(-90deg);
+      height: 16px;
+      width: auto;
+      vertical-align: middle;
+    }
+    &:focus-visible {
+      outline: 1px solid $core-focused-outline;
+    }
+  }
+  .form-field--dropdown {
+    margin: 0;
+  }
+  .tab-nav .table-container__header {
+    display: none;
+  }
+  // The dashboard card shows vulnerable software only, so the All/Vulnerable tabs are hidden.
+  .react-tabs__tab-list {
+    display: none;
+  }
+  // Drop the tab bar's spacing so the table sits right under the header.
+  .react-tabs,
+  .react-tabs__tab-panel {
+    margin-top: 0;
+  }
+  // Hug the pagination so it sits flush with the card's bottom padding and
+  // lines up with the activity feed's pagination in the next column.
+  .data-table-block__footer {
+    height: auto;
+    min-height: 0;
+  }
+  .pagination--numbered {
+    margin-top: $pad-medium;
+  }
+  // The card has a fixed grid height; stretch the table's wrappers so the
+  // pagination sits at the bottom, level with the activity feed's.
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+
+  > div,
+  .tab-nav,
+  .react-tabs,
+  .react-tabs__tab-panel--selected,
+  .table-container,
+  .table-container__data-table-block,
+  .table-container__data-table-block > div,
+  .data-table-block {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  // The bordered table hugs its rows (even a short last page); the space
+  // goes above the pagination instead.
+  .data-table__wrapper {
+    flex: 0 0 auto;
+    // Keep the border inside the card's content width so the table lines up
+    // with the charts' edges.
+    box-sizing: border-box;
+  }
+  .data-table-block__footer {
+    margin-top: auto;
+  }
+  &__empty-software {
+    margin: $pad-large auto 0;
+
+    h1 {
+      font-size: $small;
+      font-weight: $bold;
+      margin-bottom: $pad-medium;
+    }
+
+    p {
+      color: $core-fleet-black;
+      font-weight: $regular;
+      font-size: $x-small;
+      margin: 0;
+    }
+  }
+
+  .data-table-block {
+    .data-table__table {
+      table-layout: auto;
+      width: 100%;
+
+      thead {
+        .name__header {
+          width: 50%;
+        }
+        .version__header {
+          width: 30%;
+          padding-right: 0;
+        }
+        .hosts_count__header {
+          padding-right: 0;
+          width: auto;
+        }
+        .id__header {
+          padding: 0;
+          border-left: 0;
+          width: 40px;
+        }
+      }
+
+      tbody {
+        .name__cell {
+          width: 50%;
+        }
+
+        .version__cell {
+          width: 30%;
+        }
+
+        .hosts_count__cell {
+          width: auto; // Never truncates hosts count
+        }
+
+        .id__cell {
+          padding: 0;
+          width: 40px;
+          display: flex;
+          align-items: center;
+        }
+        .vulnerabilities__cell {
+          img {
+            transform: scale(0.5);
+          }
+        }
+      }
+    }
+  }
+  .count-loading {
+    color: $ui-fleet-black-50;
+  }
+  .count-error {
+    color: $ui-error;
+  }
+}

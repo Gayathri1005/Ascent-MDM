@@ -1,0 +1,91 @@
+{
+  "token": "xcreds",
+  "old_tokens": [],
+  "name": [
+    "XCreds"
+  ],
+  "desc": "Syncs the user's IdP password with their macOS login password",
+  "homepage": "https://twocanoes.com/products/mac/xcreds/",
+  "url": "https://github.com/twocanoes/xcreds/releases/download/tag-5.10(9263)/XCreds_Build-9263_Version-5.10.pkg",
+  "url_specs": {},
+  "version": "5.10,9263",
+  "autobump": true,
+  "no_autobump_message": null,
+  "skip_livecheck": true,
+  "bundle_version": null,
+  "bundle_short_version": null,
+  "pinned": false,
+  "pinned_version": null,
+  "sha256": "35e4cbf584b21b9f1fe77df06cedacc1db3600a06fd81775e93fcf99dd5e4216",
+  "artifacts": [
+    {
+      "uninstall": [
+        {
+          "launchctl": [
+            "com.twocanoes.xcreds-launchagent",
+            "com.twocanoes.xcreds-overlay"
+          ],
+          "quit": "com.twocanoes.xcreds",
+          "pkgutil": "com.twocanoes.pkg.secureremoteaccess",
+          "delete": [
+            "/Applications/XCreds.app",
+            "/Library/Security/SecurityAgentPlugins/XCredsLoginPlugin.bundle",
+            "/Library/LaunchAgents/com.twocanoes.xcreds-launchagent.plist",
+            "/Library/LaunchAgents/com.twocanoes.xcreds-overlay.plist"
+          ]
+        }
+      ]
+    },
+    {
+      "pkg": [
+        "XCreds_Build-9263_Version-5.10.pkg"
+      ]
+    },
+    {
+      "zap": [
+        {
+          "trash": [
+            "~/Library/Application Support/xcreds",
+            "~/Library/Caches/com.twocanoes.xcreds",
+            "~/Library/HTTPStorages/com.twocanoes.xcreds",
+            "~/Library/Preferences/com.twocanoes.xcreds.plist",
+            "~/Library/Saved Application State/com.twocanoes.xcreds.savedState",
+            "~/Library/WebKit/com.twocanoes.xcreds",
+            "/Library/Application Support/xcreds",
+            "/Library/Managed Preferences/com.twocanoes.xcreds.plist"
+          ]
+        }
+      ]
+    }
+  ],
+  "caveats": null,
+  "caveats_rosetta": null,
+  "depends_on": {
+    "macos": {
+      ">=": [
+        "11"
+      ]
+    }
+  },
+  "conflicts_with": null,
+  "container": null,
+  "rename": [],
+  "auto_updates": null,
+  "deprecated": false,
+  "deprecation_date": null,
+  "deprecation_reason": null,
+  "deprecation_replacement_formula": null,
+  "deprecation_replacement_cask": null,
+  "deprecate_args": null,
+  "disabled": false,
+  "disable_date": null,
+  "disable_reason": null,
+  "disable_replacement_formula": null,
+  "disable_replacement_cask": null,
+  "disable_args": null,
+  "languages": [],
+  "ruby_source_path": "Casks/xcreds.rb",
+  "ruby_source_checksum": {
+    "sha256": "e9fff3ea15ad1e6cdec2a6308e2c1c0b2f1c3f55fd9e56216a791ec0dce5267c"
+  }
+}

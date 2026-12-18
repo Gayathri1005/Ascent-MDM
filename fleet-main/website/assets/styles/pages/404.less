@@ -1,0 +1,43 @@
+[id='404'] {
+  background: linear-gradient(180deg, #FFF 45%, #E1F1F1 100%);
+  min-height: calc(~'100vh - 80px');
+  h2 {
+    .section-heading();
+    margin-bottom: 8px;
+  }
+
+  p {
+    .body-l();
+    margin-bottom: 8px;
+  }
+  [purpose='page-container'] {
+    padding-left: 24px;
+    padding-right: 24px;
+    padding-bottom: 64px;
+    padding-top: 64px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  [purpose='page-content'] {
+    max-width: 1072px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+  [purpose='404-image'] {
+    max-width: 774px;
+    img {
+      width: 100%;
+      aspect-ratio: 43 / 27;
+    }
+  }
+  // Plain-HTML copy of <animated-arrow-button>: this error page doesn't load the Vue app.
+  [purpose='animated-arrow-button'] {
+    .secondary-button();
+  }
+
+}

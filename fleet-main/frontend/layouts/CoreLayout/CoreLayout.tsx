@@ -1,13 +1,16 @@
 import classNames from "classnames";
-import React, { useContext } from "react";
-import { InjectedRouter } from "react-router";
+import React, { useContext, useEffect, useState } from "react";
+import { InjectedRouter, Link } from "react-router";
 
 import CommandPalette from "components/CommandPalette";
+// @ts-ignore
+import OrgLogoIcon from "components/icons/OrgLogoIcon";
 import SiteTopNav from "components/top_nav/SiteTopNav";
 import { AppContext } from "context/app";
 import UnsupportedScreenSize from "layouts/UnsupportedScreenSize";
 import shouldShowUnsupportedScreen from "layouts/UnsupportedScreenSize/helpers";
 import paths from "router/paths";
+import { isDarkMode } from "utilities/theme";
 import { QueryParams } from "utilities/url";
 
 interface ICoreLayoutProps {
@@ -24,6 +27,16 @@ interface ICoreLayoutProps {
 
 const CoreLayout = ({ children, router, location }: ICoreLayoutProps) => {
   const { config, currentUser } = useContext(AppContext);
+  const [darkMode, setDarkMode] = useState(() => isDarkMode());
+
+  useEffect(() => {
+    const onThemeChange = (e: Event) => {
+      setDarkMode((e as CustomEvent).detail.dark);
+    };
+    window.addEventListener("fleet-theme-change", onThemeChange);
+    return () =>
+      window.removeEventListener("fleet-theme-change", onThemeChange);
+  }, []);
 
   const onLogoutUser = async () => {
     const { LOGOUT } = paths;
@@ -41,23 +54,38 @@ const CoreLayout = ({ children, router, location }: ICoreLayoutProps) => {
   const coreWrapperClassnames = classNames("core-wrapper", {
     "low-width-supported": !shouldShowUnsupportedScreen(location.pathname),
   });
+  const orgLogoURL = darkMode
+    ? config.org_info.org_logo_url_dark_mode
+    : config.org_info.org_logo_url_light_mode;
 
   return (
-    <div className="app-wrap">
+    <div className="app-wrap core-layout">
       <CommandPalette />
       {shouldShowUnsupportedScreen(location.pathname) && (
         <UnsupportedScreenSize />
       )}
-      <nav className="site-nav-container">
-        <SiteTopNav
-          config={config}
-          currentUser={currentUser}
-          location={location}
-          onLogoutUser={onLogoutUser}
-          onUserMenuItemClick={onUserMenuItemClick}
-        />
-      </nav>
-      <div className={coreWrapperClassnames}>{children}</div>
+      <header className="core-layout__header">
+        <Link
+          aria-label="Dashboard"
+          className="core-layout__brand-link"
+          to={paths.DASHBOARD}
+        >
+          <OrgLogoIcon className="core-layout__logo" src={orgLogoURL} />
+          <span className="core-layout__brand">AZCENTRIX</span>
+        </Link>
+      </header>
+      <div className="core-layout__body">
+        <nav className="site-nav-container">
+          <SiteTopNav
+            config={config}
+            currentUser={currentUser}
+            location={location}
+            onLogoutUser={onLogoutUser}
+            onUserMenuItemClick={onUserMenuItemClick}
+          />
+        </nav>
+        <div className={coreWrapperClassnames}>{children}</div>
+      </div>
     </div>
   );
 };

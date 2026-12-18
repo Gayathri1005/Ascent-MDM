@@ -12,8 +12,17 @@ import SiteTopNav from ".";
 // Render react-router's <Link> as a plain anchor so nav targets can be asserted
 // without a surrounding <Router>.
 jest.mock("react-router", () => ({
-  Link: ({ to, children }: { to: string; children: React.ReactNode }) => (
-    <a href={to}>{children}</a>
+  Link: ({
+    to,
+    children,
+    ...props
+  }: {
+    to: string;
+    children: React.ReactNode;
+  } & React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
+    <a href={to} {...props}>
+      {children}
+    </a>
   ),
 }));
 
@@ -24,6 +33,36 @@ const urlLocation = {
 };
 
 describe("SiteTopNav - component", () => {
+  it("renders section icons and marks the current section as active", () => {
+    const render = createCustomRenderer({
+      context: {
+        app: {
+          isGlobalAdmin: true,
+        },
+      },
+    });
+
+    render(
+      <SiteTopNav
+        config={createMockConfig()}
+        currentUser={createMockUser()}
+        location={{ ...urlLocation, pathname: "/hosts/manage" }}
+        onLogoutUser={noop}
+        onUserMenuItemClick={noop}
+      />
+    );
+
+    expect(screen.queryByText("AZCENTRIX")).not.toBeInTheDocument();
+    const hostsLink = screen.getByRole("link", { name: "Hosts" });
+    expect(hostsLink).toHaveAttribute("href", "/hosts/manage");
+    expect(hostsLink).toHaveAttribute("aria-current", "page");
+    expect(hostsLink).toContainElement(screen.getByTestId("total-hosts-icon"));
+    expect(screen.getByTestId("settings-icon")).toBeInTheDocument();
+    expect(screen.getByTestId("install-icon")).toBeInTheDocument();
+    expect(screen.getByTestId("query-icon")).toBeInTheDocument();
+    expect(screen.getByTestId("policy-icon")).toBeInTheDocument();
+  });
+
   it("renders correct navigation for free global admin", () => {
     const render = createCustomRenderer({
       context: {
@@ -44,7 +83,9 @@ describe("SiteTopNav - component", () => {
       />
     );
 
-    expect(screen.getByRole("link", { name: /dashboard/i })).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: /dashboard/i })
+    ).not.toBeInTheDocument();
     expect(screen.getByText(/hosts/i)).toBeInTheDocument();
     expect(screen.getByText(/controls/i)).toBeInTheDocument();
     expect(screen.getByText(/software/i)).toBeInTheDocument();

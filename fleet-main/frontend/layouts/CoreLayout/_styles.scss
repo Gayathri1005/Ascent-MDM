@@ -32,6 +32,12 @@
       border-bottom: 0;
     }
 
+    .core-layout__header-user-menu {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+    }
+
     .core-layout__logo {
       width: auto;
       height: 48px;

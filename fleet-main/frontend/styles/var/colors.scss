@@ -17,9 +17,12 @@
   // cleanly. The generic `$transparent` is rgba(255, 255, 255, 0) regardless
   // of theme, which leaks white into dark-mode gradients.
   --core-fleet-white-transparent: rgba(255, 255, 255, 0);
-  --ui-fleet-black-75: #515774;
-  --ui-fleet-black-50: #8b8fa2;
-  --ui-fleet-black-33: #b3b6c1;
+  --ui-fleet-black-75: var(--core-fleet-black);
+  --ui-fleet-black-50: var(--core-fleet-black);
+  --ui-fleet-black-33: var(--core-fleet-black);
+  --ui-fleet-black-75-neutral: #515774;
+  --ui-fleet-black-50-neutral: #8b8fa2;
+  --ui-fleet-black-33-neutral: #b3b6c1;
   --ui-fleet-black-25: #c5c7d1;
   --ui-fleet-black-10: #e2e4ea;
   --ui-fleet-black-5: #f4f4f6;
@@ -124,9 +127,12 @@ body.dark-mode {
   --core-fleet-green: #00c28b;
   --core-fleet-white: #1a1c21;
   --core-fleet-white-transparent: rgba(26, 28, 33, 0);
-  --ui-fleet-black-75: #bebebf;
-  --ui-fleet-black-50: #87888b;
-  --ui-fleet-black-33: #636777;
+  --ui-fleet-black-75: var(--core-fleet-black);
+  --ui-fleet-black-50: var(--core-fleet-black);
+  --ui-fleet-black-33: var(--core-fleet-black);
+  --ui-fleet-black-75-neutral: #bebebf;
+  --ui-fleet-black-50-neutral: #87888b;
+  --ui-fleet-black-33-neutral: #636777;
   --ui-fleet-black-25: #42464f;
   --ui-fleet-black-10: #474c58;
   --ui-fleet-black-5: #25272d;
@@ -231,6 +237,9 @@ $core-fleet-white-transparent: var(--core-fleet-white-transparent);
 $ui-fleet-black-75: var(--ui-fleet-black-75);
 $ui-fleet-black-50: var(--ui-fleet-black-50);
 $ui-fleet-black-33: var(--ui-fleet-black-33);
+$ui-fleet-black-75-neutral: var(--ui-fleet-black-75-neutral);
+$ui-fleet-black-50-neutral: var(--ui-fleet-black-50-neutral);
+$ui-fleet-black-33-neutral: var(--ui-fleet-black-33-neutral);
 $ui-fleet-black-25: var(--ui-fleet-black-25);
 $ui-fleet-black-10: var(--ui-fleet-black-10);
 $ui-fleet-black-5: var(--ui-fleet-black-5);

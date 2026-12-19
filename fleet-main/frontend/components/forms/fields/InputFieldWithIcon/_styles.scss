@@ -13,7 +13,7 @@
     color: $core-fleet-black;
 
     &--active {
-      color: $ui-fleet-black-75-down;
+      color: $core-fleet-black;
     }
 
     &--error {
@@ -86,7 +86,7 @@
 
   &__input-wrapper:not(&__input-wrapper--disabled) {
     .input-icon-field__input:hover {
-      border: 1px solid $ui-fleet-black-50;
+      border: 1px solid $ui-fleet-black-50-neutral;
 
       &:focus {
         border: 1px solid $core-fleet-black;
@@ -97,7 +97,7 @@
     .input-icon-field__icon {
       svg {
         path {
-          fill: $ui-fleet-black-75-over;
+          fill: $core-fleet-black;
         }
       }
     }

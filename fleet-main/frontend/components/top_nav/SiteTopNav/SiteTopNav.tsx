@@ -27,6 +27,7 @@ interface ISiteTopNavProps {
   };
   onLogoutUser: () => void;
   onUserMenuItemClick: (path: string) => void;
+  showUserMenu?: boolean;
 }
 
 // TODO(sarah): Build RegExps for other routes that need to be differentiated in order to build
@@ -123,6 +124,7 @@ const SiteTopNav = ({
   location: { pathname: currentPath, query },
   onLogoutUser,
   onUserMenuItemClick,
+  showUserMenu = true,
 }: ISiteTopNavProps): JSX.Element => {
   const {
     currentTeam,
@@ -250,14 +252,16 @@ const SiteTopNav = ({
           {config.gitops.gitops_mode_enabled && (
             <GitOpsModeIndicator isGlobalAdmin={isGlobalAdmin} />
           )}
-          <UserMenu
-            onLogout={onLogoutUser}
-            onUserMenuItemClick={onUserMenuItemClick}
-            currentUser={currentUser}
-            currentTeam={currentTeam}
-            isAnyTeamAdmin={isAnyTeamAdmin}
-            isGlobalAdmin={isGlobalAdmin}
-          />
+          {showUserMenu && (
+            <UserMenu
+              onLogout={onLogoutUser}
+              onUserMenuItemClick={onUserMenuItemClick}
+              currentUser={currentUser}
+              currentTeam={currentTeam}
+              isAnyTeamAdmin={isAnyTeamAdmin}
+              isGlobalAdmin={isGlobalAdmin}
+            />
+          )}
         </div>
       </div>
     );

@@ -453,7 +453,7 @@
     // visible outline. Declared after the level rules so it overrides the
     // level-0 stroke at equal specificity.
     &--current {
-      stroke: $ui-fleet-black-50;
+      stroke: $ui-fleet-black-50-neutral;
     }
   }
 }

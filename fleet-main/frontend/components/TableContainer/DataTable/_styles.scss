@@ -235,12 +235,12 @@ $shadow-transition-width: 16px;
           &:hover {
             .header-cell:not(.ascending) {
               .ascending-arrow {
-                border-bottom-color: $ui-fleet-black-50;
+                border-bottom-color: $ui-fleet-black-50-neutral;
               }
             }
             .header-cell.ascending {
               .descending-arrow {
-                border-top-color: $ui-fleet-black-50;
+                border-top-color: $ui-fleet-black-50-neutral;
               }
             }
           }

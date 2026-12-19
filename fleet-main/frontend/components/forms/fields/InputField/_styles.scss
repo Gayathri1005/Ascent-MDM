@@ -20,7 +20,7 @@
   &:focus-visible:not(.input-field--read-only) {
     box-shadow: none;
     outline: 0;
-    border: 1px solid $ui-fleet-black-75-down;
+    border: 1px solid $ui-fleet-black-75-neutral;
   }
 
   &--disabled {
@@ -79,7 +79,7 @@
     font-weight: $regular;
     line-height: $line-height;
     letter-spacing: 1px;
-    color: $core-fleet-blue;
+    color: $core-fleet-black;
 
     code {
       color: $ui-fleet-black-75;

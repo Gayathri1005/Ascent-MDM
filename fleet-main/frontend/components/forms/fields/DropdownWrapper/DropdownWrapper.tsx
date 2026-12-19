@@ -71,11 +71,7 @@ export const CustomDropdownIndicator = (
     GroupBase<CustomOptionType>
   >
 ) => {
-  const { isFocused, selectProps } = props;
-  const color =
-    isFocused || selectProps.menuIsOpen
-      ? "ui-fleet-black-75-over"
-      : "ui-fleet-black-75";
+  const color = "core-fleet-black";
 
   return (
     <components.DropdownIndicator
@@ -154,7 +150,6 @@ export const getOptionBackgroundColor = (
  * customisable dropdown components can use this for consistency in styling */
 export const generateCustomDropdownStyles = (
   variant?: DropdownWrapperVariant,
-  isDisabled = false,
   nowrapMenu = false,
   maxMenuHeight?: number
 ): StylesConfig<CustomOptionType, false> => {
@@ -278,7 +273,6 @@ export const generateCustomDropdownStyles = (
       svg: {
         transition: "transform 0.25s ease",
       },
-      opacity: isDisabled ? 0.5 : 1,
     }),
     menu: (provided) => ({
       ...provided,
@@ -467,12 +461,7 @@ const DropdownWrapper = ({
     <Select<CustomOptionType, false>
       classNamePrefix="react-select"
       isSearchable={isSearchable}
-      styles={generateCustomDropdownStyles(
-        variant,
-        isDisabled,
-        nowrapMenu,
-        maxMenuHeight
-      )}
+      styles={generateCustomDropdownStyles(variant, nowrapMenu, maxMenuHeight)}
       options={options}
       components={{
         Option: CustomOption,

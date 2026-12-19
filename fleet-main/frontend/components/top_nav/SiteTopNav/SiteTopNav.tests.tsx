@@ -63,6 +63,29 @@ describe("SiteTopNav - component", () => {
     expect(screen.getByTestId("policy-icon")).toBeInTheDocument();
   });
 
+  it("can omit the user menu from the sidebar", () => {
+    const render = createCustomRenderer({
+      context: {
+        app: {
+          isGlobalAdmin: true,
+        },
+      },
+    });
+
+    render(
+      <SiteTopNav
+        config={createMockConfig()}
+        currentUser={createMockUser()}
+        location={urlLocation}
+        onLogoutUser={noop}
+        onUserMenuItemClick={noop}
+        showUserMenu={false}
+      />
+    );
+
+    expect(screen.queryByTestId("user-menu")).not.toBeInTheDocument();
+  });
+
   it("renders correct navigation for free global admin", () => {
     const render = createCustomRenderer({
       context: {

@@ -288,10 +288,10 @@ const ActionsDropdown = ({
         background: COLORS["ui-fleet-black-5"], // Match button hover
         boxShadow: "none",
         ".actions-dropdown-select__placeholder": {
-          color: COLORS["ui-fleet-black-75-over"],
+          color: COLORS["core-fleet-black"],
         },
         ".actions-dropdown-select__indicator path": {
-          fill: COLORS["ui-fleet-black-75-over"],
+          fill: COLORS["core-fleet-black"],
         },
       },
       "&:active": {
@@ -300,7 +300,7 @@ const ActionsDropdown = ({
             ? COLORS["ui-fleet-black-10"] // Match secondary button active — see #35329
             : COLORS["ui-fleet-black-5"], // Match button hover
         ".actions-dropdown-select__indicator path": {
-          fill: COLORS["ui-fleet-black-75-down"],
+          fill: COLORS["core-fleet-black"],
         },
       },
       ...(state.menuIsOpen && {

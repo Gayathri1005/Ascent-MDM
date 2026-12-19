@@ -3,7 +3,7 @@
 - Darken on hover
 - Darker on active
 - Outline on focus with no offset or "jump"
-- Lighten on disabled
+- Keep disabled controls non-interactive without fading their foreground
 */
 
 $base-class: "button";
@@ -335,6 +335,8 @@ $base-class: "button";
 
   &--disabled {
     @include disabled;
+    opacity: 1;
+    filter: none;
   }
 
   &--unstyled {

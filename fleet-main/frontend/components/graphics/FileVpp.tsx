@@ -32,7 +32,7 @@ const FileVpp = () => {
           width="27.7"
           height="16.35"
           rx="1.75"
-          fill="#515774"
+          fill="var(--core-fleet-black)"
         />
         <rect
           x=".25"

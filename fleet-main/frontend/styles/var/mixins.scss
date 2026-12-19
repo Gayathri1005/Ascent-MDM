@@ -445,7 +445,7 @@ $max-width: 2560px;
   a {
     cursor: pointer;
     &:hover {
-      color: $ui-fleet-black-75-over;
+      color: $core-fleet-black;
     }
     // TooltipTruncatedText's inner element sets `cursor: default`; inherit so
     // the whole nav-item label reads as clickable.
@@ -551,7 +551,7 @@ $max-width: 2560px;
   &:hover,
   &:focus {
     outline: none;
-    border-color: $ui-fleet-black-75;
+    border-color: $ui-fleet-black-75-neutral;
 
     + .icon svg path {
       fill: $ui-fleet-black-75;

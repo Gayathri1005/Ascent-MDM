@@ -31,7 +31,7 @@
   }
   &[data-selected="true"] {
     background-color: $ui-off-white;
-    box-shadow: inset 0 0 0 1px $ui-fleet-black-75;
+    box-shadow: inset 0 0 0 1px $ui-fleet-black-75-neutral;
   }
 
   &:hover {

@@ -28,6 +28,7 @@ interface IUserMenuProps {
   isGlobalAdmin: boolean | undefined;
   currentUser: IUser;
   currentTeam: ITeamSummary | undefined;
+  alignMenuRight?: boolean;
 }
 
 const getOptionBackgroundColor = (
@@ -93,6 +94,7 @@ const UserMenu = ({
   isGlobalAdmin,
   currentUser,
   currentTeam,
+  alignMenuRight = false,
 }: IUserMenuProps): JSX.Element => {
   const { availableTeams, isPremiumTier, isSandboxMode } = useContext(
     AppContext
@@ -274,8 +276,8 @@ const UserMenu = ({
       width: "auto",
       minWidth: "100%",
       position: "absolute",
-      left: "0",
-      right: "auto",
+      left: alignMenuRight ? "auto" : "0",
+      right: alignMenuRight ? "0" : "auto",
       animation: "fade-in 150ms ease-out",
     }),
     menuList: (provided) => ({

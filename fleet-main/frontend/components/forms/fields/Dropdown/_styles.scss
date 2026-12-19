@@ -70,7 +70,7 @@
 
     &:hover:not(.is-disabled) {
       box-shadow: none;
-      border-color: $ui-fleet-black-50;
+      border-color: $ui-fleet-black-50-neutral;
     }
   }
 
@@ -126,7 +126,7 @@
 
   &.is-focused:not(.is-disabled) {
     &.dropdown__select {
-      border: 1px solid $ui-fleet-black-50;
+      border: 1px solid $ui-fleet-black-50-neutral;
     }
   }
 
@@ -138,7 +138,7 @@
 
   &.is-focused:not(.is-open) > .Select-control {
     box-shadow: none;
-    border-color: $ui-fleet-black-75; // Override blue border on focus
+    border-color: $ui-fleet-black-75-neutral; // Override blue border on focus
     background-color: $core-fleet-white;
   }
 
@@ -157,13 +157,13 @@
         transform: rotate(180deg);
         transition: transform 0.25s ease;
         path {
-          fill: $ui-fleet-black-75-over;
+          fill: $core-fleet-black;
         }
       }
     }
     .dropdown__custom-value .dropdown__icon {
       svg path {
-        fill: $ui-fleet-black-75-over;
+        fill: $core-fleet-black;
       }
     }
     > .Select-control {
@@ -176,25 +176,25 @@
     .dropdown__custom-arrow .dropdown__icon {
       svg {
         path {
-          fill: $ui-fleet-black-75-over;
+          fill: $core-fleet-black;
         }
       }
     }
     .dropdown__custom-value .dropdown__icon {
       svg path {
-        fill: $ui-fleet-black-75-over;
+        fill: $core-fleet-black;
       }
     }
 
     &.is-open {
       .dropdown__custom-arrow .dropdown__icon {
         svg path {
-          fill: $ui-fleet-black-75-over;
+          fill: $core-fleet-black;
         }
       }
       .dropdown__custom-value .dropdown__icon {
         svg path {
-          fill: $ui-fleet-black-75-over;
+          fill: $core-fleet-black;
         }
       }
     }
@@ -257,7 +257,7 @@
       background-color: $ui-fleet-black-5;
 
       .Select-icon {
-        color: $ui-fleet-black-10;
+        color: $core-fleet-black;
       }
     }
 
@@ -282,7 +282,7 @@
   }
 
   .Select-icon {
-    color: $ui-gray;
+    color: $core-fleet-black;
   }
 
   .Select-placeholder {
@@ -327,7 +327,7 @@
       flex-grow: 1;
 
       .Select-value {
-        border: 1px solid $ui-fleet-black-50;
+        border: 1px solid $ui-fleet-black-50-neutral;
         vertical-align: middle;
         align-items: center;
         margin-top: 0;

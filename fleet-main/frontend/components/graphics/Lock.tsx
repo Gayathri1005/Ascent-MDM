@@ -9,7 +9,7 @@ const Lock = () => {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <rect width="24" height="24" rx="4" fill="#515774" />
+      <rect width="24" height="24" rx="4" fill="var(--core-fleet-black)" />
       <path
         fillRule="evenodd"
         clipRule="evenodd"

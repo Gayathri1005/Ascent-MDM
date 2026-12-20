@@ -3,6 +3,8 @@
   flex-direction: column;
   height: 100vh;
   width: 96px;
+  background-color: #f3f7fc;
+  border-right: 1px solid #e3ebf5;
 }
 
 .site-nav-left {
@@ -12,6 +14,8 @@
   padding: 0;
   display: flex;
   flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
 }
 
 .site-nav-right {
@@ -46,7 +50,7 @@
 
 .site-nav-item {
   position: relative;
-  transition: color 200ms ease-in-out;
+  transition: background-color 160ms ease, color 160ms ease;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -58,7 +62,7 @@
   }
 
   &:not(.dup-org-logo):hover {
-    background-color: $ui-fleet-black-5;
+    background-color: #e9f1fb;
   }
 
   &--multiple.site-nav-item--active {
@@ -72,14 +76,9 @@
 
   &__icon {
     position: relative;
-    margin-right: 0;
-    width: 24px;
-    height: 24px;
-
-    svg {
-      width: 24px;
-      height: 24px;
-    }
+    flex: 0 0 24px;
+    color: #263b5b;
+    transition: color 160ms ease;
   }
 
   &__name {
@@ -88,8 +87,10 @@
     align-items: center;
     text-decoration: none;
     vertical-align: middle;
-    font-weight: $regular;
-    font-size: $x-small;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.25;
+    color: #263b5b;
 
     // Bolding text when the button is active causes a layout shift
     // so we add a hidden pseudo element with the same text string
@@ -100,7 +101,7 @@
       overflow: hidden;
       user-select: none;
       pointer-events: none;
-      font-weight: $bold;
+      font-weight: 600;
     }
   }
 
@@ -109,12 +110,12 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: $pad-small;
-    color: #192147;
-    padding: 14px 6px;
+    gap: 8px;
+    color: #263b5b;
+    padding: 16px 6px;
     text-decoration: none;
     width: 100%;
-    min-height: 84px;
+    min-height: 88px;
     box-sizing: border-box;
     text-align: center;
 
@@ -125,20 +126,27 @@
   }
 
   &--active {
-    background-color: $ui-fleet-black-5;
+    background-color: #e4eefb;
 
     &::after {
       content: "";
       position: absolute;
-      top: 0;
       left: 0;
       width: 3px;
-      height: 100%;
-      background-color: $nav-active-underline;
+      height: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 0 3px 3px 0;
+      background-color: #2767c7;
     }
 
     .site-nav-item__name {
-      font-weight: $bold;
+      font-weight: 600;
+      color: #1b4f9c;
+    }
+
+    .site-nav-item__icon {
+      color: #1b4f9c;
     }
   }
 }

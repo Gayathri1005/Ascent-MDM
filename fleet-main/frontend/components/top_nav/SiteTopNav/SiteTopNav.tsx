@@ -6,6 +6,7 @@ import CustomLink from "components/CustomLink";
 import Icon from "components/Icon";
 import LinkWithContext from "components/LinkWithContext";
 import TooltipWrapper from "components/TooltipWrapper";
+import UserMenu from "components/top_nav/UserMenu";
 import { AppContext } from "context/app";
 import { IConfig } from "interfaces/config";
 import { API_ALL_TEAMS_ID, APP_CONTEXT_ALL_TEAMS_ID } from "interfaces/team";
@@ -14,12 +15,10 @@ import PATHS from "router/paths";
 import { LEARN_MORE_ABOUT_BASE_LINK } from "utilities/constants";
 import { getPathWithQueryParams, QueryParams } from "utilities/url";
 
-import UserMenu from "../UserMenu";
-
 import getNavItems, { INavItem } from "./navItems";
 
 interface ISiteTopNavProps {
-  config: IConfig;
+  config?: IConfig;
   currentUser: IUser;
   location: {
     pathname: string;
@@ -30,8 +29,52 @@ interface ISiteTopNavProps {
   showUserMenu?: boolean;
 }
 
-// TODO(sarah): Build RegExps for other routes that need to be differentiated in order to build
-// top nav links that match the expected UX.
+const GitOpsModeIndicator = ({
+  isGlobalAdmin,
+}: {
+  isGlobalAdmin?: boolean;
+}) => {
+  const baseClass = "gitops-mode-indicator";
+  const tipContent = (
+    <>
+      Items managed in YAML are read-only.
+      <br />
+      <CustomLink
+        newTab
+        text="Learn more"
+        variant="tooltip-link"
+        url={`${LEARN_MORE_ABOUT_BASE_LINK}/ui-gitops-mode`}
+      />
+    </>
+  );
+  const content = (
+    <div className={`${baseClass}__content`}>
+      <Icon name="gitops-mode" />
+      GitOps mode
+    </div>
+  );
+
+  return (
+    <TooltipWrapper
+      position="bottom"
+      underline={false}
+      showArrow
+      tipContent={tipContent}
+      tipOffset={2}
+    >
+      {isGlobalAdmin ? (
+        <Link
+          className={`${baseClass}__link`}
+          to={PATHS.ADMIN_INTEGRATIONS_CHANGE_MANAGEMENT}
+        >
+          {content}
+        </Link>
+      ) : (
+        content
+      )}
+    </TooltipWrapper>
+  );
+};
 
 const REGEX_DETAIL_PAGES = {
   // Not numeric-only: an invalid ID (e.g. /hosts/abc) still renders under host details as a 404
@@ -72,54 +115,8 @@ const isGlobalPage = (path: string) => {
   return Object.values(REGEX_GLOBAL_PAGES).some((re) => path.match(re));
 };
 
-const GitOpsModeIndicator = ({
-  isGlobalAdmin,
-}: {
-  isGlobalAdmin?: boolean;
-}) => {
-  const baseClass = "gitops-mode-indicator";
-  const tipContent = (
-    <>
-      Items managed in YAML are read-only.
-      <br />
-      <CustomLink
-        newTab
-        text="Learn more"
-        variant="tooltip-link"
-        url={`${LEARN_MORE_ABOUT_BASE_LINK}/ui-gitops-mode`}
-      />
-    </>
-  );
-  const content = (
-    <div className={`${baseClass}__content`}>
-      <Icon name="gitops-mode" />
-      GitOps mode
-    </div>
-  );
-  return (
-    <TooltipWrapper
-      position="bottom"
-      underline={false}
-      showArrow
-      tipContent={tipContent}
-      tipOffset={2}
-    >
-      {isGlobalAdmin ? (
-        <Link
-          className={`${baseClass}__link`}
-          to={PATHS.ADMIN_INTEGRATIONS_CHANGE_MANAGEMENT}
-        >
-          {content}
-        </Link>
-      ) : (
-        content
-      )}
-    </TooltipWrapper>
-  );
-};
-
 const SiteTopNav = ({
-  config,
+  config: configProp,
   currentUser,
   location: { pathname: currentPath, query },
   onLogoutUser,
@@ -127,6 +124,7 @@ const SiteTopNav = ({
   showUserMenu = true,
 }: ISiteTopNavProps): JSX.Element => {
   const {
+    config,
     currentTeam,
     isAnyTeamAdmin,
     isGlobalAdmin,
@@ -136,6 +134,7 @@ const SiteTopNav = ({
     isAnyTeamTechnician,
     isNoAccess,
   } = useContext(AppContext);
+  const appConfig = configProp ?? config;
 
   const isActiveDetailPage = isDetailPage(currentPath);
   const isActiveGlobalPage = isGlobalPage(currentPath);
@@ -155,7 +154,7 @@ const SiteTopNav = ({
     const { name, icon: NavIcon, withParams } = navItem;
     const active = navItem.location.regex.test(currentPath);
 
-    const navItemBaseClass = "site-nav-item";
+    const navItemBaseClass = "site-sidebar-item";
 
     const navItemClasses = classnames(`${navItemBaseClass}`, {
       [`${navItemBaseClass}--active`]: active,
@@ -249,7 +248,7 @@ const SiteTopNav = ({
           })}
         </ul>
         <div className="site-nav-right">
-          {config.gitops.gitops_mode_enabled && (
+          {appConfig?.gitops?.gitops_mode_enabled && (
             <GitOpsModeIndicator isGlobalAdmin={isGlobalAdmin} />
           )}
           {showUserMenu && (

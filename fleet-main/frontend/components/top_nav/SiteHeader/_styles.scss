@@ -1,0 +1,127 @@
+.site-header-container {
+  align-items: center;
+  background: $site-nav-bg;
+  border-bottom: 1px solid $site-nav-border;
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 var(--site-header-height);
+  justify-content: space-between;
+  padding: 0 $pad-large;
+  position: relative;
+  z-index: 100;
+}
+
+.site-header__brand {
+  align-items: center;
+  color: $core-fleet-black;
+  display: inline-flex;
+  gap: $pad-medium;
+  text-decoration: none;
+
+  &:focus-visible {
+    outline-offset: 3px;
+    border-radius: $border-radius-medium;
+  }
+}
+
+.site-header__logos {
+  align-items: center;
+  display: inline-flex;
+  height: 44px;
+}
+
+.site-header__logo {
+  display: block;
+  height: 44px;
+  max-width: 180px;
+  object-fit: contain;
+  width: auto;
+
+  &--dark {
+    display: none;
+  }
+}
+
+body.dark-mode .site-header__logo--light {
+  display: none;
+}
+
+body.dark-mode .site-header__logo--dark {
+  display: block;
+}
+
+.site-header__name {
+  font-size: $large;
+  font-weight: $bold;
+  letter-spacing: 0.02em;
+}
+
+.site-header__actions {
+  align-items: center;
+  display: flex;
+  gap: $pad-large;
+}
+
+.site-header-container--logo-only {
+  justify-content: flex-start;
+
+  .site-nav-content {
+    display: flex;
+  }
+
+  .site-nav-left {
+    display: flex;
+    flex-direction: row;
+    padding: 0;
+    width: auto;
+  }
+
+  .site-nav-item {
+    width: auto;
+  }
+
+  .site-nav-item__logo-wrapper,
+  .site-nav-item__logo {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+  }
+
+  .org-logo-icon {
+    height: 44px;
+    width: 44px;
+  }
+}
+
+.gitops-mode-indicator__link {
+  border-bottom: none;
+  color: inherit;
+  text-decoration: none;
+
+  .gitops-mode-indicator__content {
+    cursor: pointer;
+  }
+}
+
+.gitops-mode-indicator__content {
+  align-items: center;
+  color: $ui-fleet-black-75;
+  cursor: default;
+  display: flex;
+  font-size: $xxx-small;
+  font-weight: $regular;
+  gap: $pad-small;
+  min-height: 38px;
+}
+
+@media print {
+  .site-header-container {
+    display: flex;
+  }
+}
+
+@media (max-width: ($break-xs - 1px)) {
+  .site-header-container {
+    display: none;
+  }
+}

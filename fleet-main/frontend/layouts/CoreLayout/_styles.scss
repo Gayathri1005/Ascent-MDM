@@ -1,4 +1,8 @@
+
 .app-wrap {
+  --site-header-height: 64px;
+  --site-sidebar-width: 96px;
+
   display: flex;
   flex-direction: row;
   min-height: 100vh;
@@ -69,8 +73,9 @@
   }
 
   .site-nav-container {
-    top: 64px;
     height: calc(100vh - 64px);
+    flex: 0 0 var(--site-sidebar-width);
+    overflow-y: auto;
   }
 
   .site-nav-content {
@@ -80,13 +85,13 @@
 
 .core-wrapper {
   @include gradient-background;
-  flex-grow: 1;
+  flex: 1 1 auto;
   margin: 0;
+  min-width: 0;
   padding: 0;
   position: relative;
   display: flex;
 
-  // App hidden below 768px
   @media (max-width: ($break-xs - 1px)) {
     display: none;
 
@@ -95,7 +100,6 @@
     }
   }
 
-  // App not hidden when printing
   @media print {
     display: initial;
   }
@@ -113,14 +117,10 @@
   background: #d3e3fd;
   border-right: 1px solid $ui-fleet-black-10;
   box-sizing: border-box;
-  position: sticky;
-  top: 0;
-  left: 0;
-  height: 100vh;
+  position: relative;
   flex-shrink: 0;
   z-index: 100;
 
-  // Nav hidden below 768px;
   @media (max-width: ($break-xs - 1px)) {
     display: none;
 
@@ -129,8 +129,27 @@
     }
   }
 
-  // Nav not hidden when printing
   @media print {
     display: initial;
+  }
+}
+
+.site-sidebar-container {
+  background: $site-nav-bg;
+  border-right: 1px solid $site-nav-border;
+  box-sizing: border-box;
+  flex: 0 0 var(--site-sidebar-width);
+  overflow-y: auto;
+
+  @media (max-width: ($break-xs - 1px)) {
+    display: none;
+
+    &.low-width-supported {
+      display: initial;
+    }
+  }
+
+  @media print {
+    display: block;
   }
 }

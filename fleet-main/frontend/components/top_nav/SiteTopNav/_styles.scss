@@ -1,123 +1,30 @@
-.site-sidebar-nav {
+
+.site-nav-content {
   display: flex;
   flex-direction: column;
-  list-style: none;
-  margin: 0;
-  padding: $pad-medium 0;
+  height: 100%;
   width: 100%;
-}
-
-.site-sidebar-item {
-  cursor: pointer;
-  position: relative;
-  transition: background-color 200ms ease-in-out;
-  width: 100%;
-
-  a {
-    border-bottom: none;
-  }
-
-  &:hover {
-    background-color: $site-nav-on-hover;
-  }
-
-  &__icon {
-    display: flex;
-    height: 24px;
-    justify-content: center;
-    margin-bottom: $pad-xsmall;
-    width: 24px;
-
-    svg {
-      height: 24px;
-      width: 24px;
-    }
-  }
-
-  &__name {
-    align-items: center;
-    display: inline-flex;
-    flex-direction: column;
-    font-size: $x-small;
-    font-weight: $regular;
-    text-align: center;
-    text-decoration: none;
-
-    &:before {
-      content: attr(data-text);
-      font-weight: $bold;
-      height: 0;
-      overflow: hidden;
-      pointer-events: none;
-      user-select: none;
-      visibility: hidden;
-    }
-  }
-
-  &__link {
-    align-items: center;
-    box-sizing: border-box;
-    color: $site-nav-text;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 76px;
-    padding: $pad-small $pad-xsmall;
-    text-decoration: none;
-    width: 100%;
-
-    &:focus-visible {
-      outline-offset: -3px;
-      border-radius: $border-radius-medium;
-    }
-  }
-
-  &--active {
-    background-color: $site-nav-active-bg;
-
-    &::after {
-      background-color: $nav-active-underline;
-      content: "";
-      height: 100%;
-      left: 0;
-      position: absolute;
-      top: 0;
-      width: 3px;
-    }
-
-    .site-sidebar-item__name {
-      font-weight: $bold;
-    }
-
-    .site-sidebar-item__link {
-      color: $site-nav-active-text;
-    }
-  }
-}
-
-// Keep the Fleet logo-only and device-user headers on their original top-nav styling.
-.site-nav-content {
-  flex-grow: 1;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-left: 2px;
 }
 
 .site-nav-left {
   display: flex;
-  height: 50px;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 4px;
   list-style: none;
-  width: 671px;
+  width: 100%;
   margin: 0;
-  padding: 0;
+  padding: 8px 0;
 }
 
 .site-nav-right {
-  align-items: center;
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: $pad-large;
+  gap: $pad-medium;
+  margin-top: auto;
+  padding: $pad-medium;
 }
 
 .gitops-mode-indicator__link {
@@ -141,11 +48,114 @@
   cursor: default;
 }
 
+// Vertical sidebar navigation items
+.site-sidebar-item {
+  cursor: pointer;
+  position: relative;
+  transition: background-color 200ms ease-in-out;
+  width: 100%;
+
+  a {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: #e9f1fb;
+  }
+
+  &__icon {
+    display: flex;
+    flex: 0 0 24px;
+    height: 24px;
+    justify-content: center;
+    margin-bottom: $pad-xsmall;
+    width: 24px;
+    color: #263b5b;
+    transition: color 160ms ease;
+
+    svg {
+      height: 24px;
+      width: 24px;
+    }
+  }
+
+  &__name {
+    align-items: center;
+    display: inline-flex;
+    flex-direction: column;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    color: #263b5b;
+
+    &:before {
+      content: attr(data-text);
+      font-weight: 600;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+      visibility: hidden;
+    }
+  }
+
+  &__link {
+    align-items: center;
+    box-sizing: border-box;
+    color: #263b5b;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+    min-height: 88px;
+    padding: 16px 6px;
+    text-align: center;
+    text-decoration: none;
+    width: 100%;
+
+    &:focus-visible {
+      outline-offset: -3px;
+      border-radius: $border-radius-medium;
+    }
+  }
+
+  &--active {
+    background-color: #e4eefb;
+
+    &::after {
+      background-color: #2767c7;
+      border-radius: 0 3px 3px 0;
+      content: "";
+      height: 28px;
+      left: 0;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+    }
+
+    .site-sidebar-item__name {
+      font-weight: 600;
+      color: #1b4f9c;
+    }
+
+    .site-sidebar-item__icon {
+      color: #1b4f9c;
+    }
+
+    .site-sidebar-item__link {
+      color: #1b4f9c;
+    }
+  }
+}
+
+// Preserve Fleet's original horizontal navigation styles
 .site-nav-item {
   align-items: center;
   cursor: pointer;
   display: flex;
-  align-items: center;
   justify-content: center;
 
   a {

@@ -151,7 +151,7 @@ const SiteTopNav = ({
   }
 
   const renderNavItem = (navItem: INavItem) => {
-    const { name, icon, withParams } = navItem;
+    const { name, icon: NavIcon, withParams } = navItem;
     const active = navItem.location.regex.test(currentPath);
 
     const navItemBaseClass = "site-sidebar-item";
@@ -162,11 +162,11 @@ const SiteTopNav = ({
 
     const linkContent = (
       <>
-        {icon && (
-          <Icon
-            name={icon}
-            size="large"
-            color="static-black"
+        {NavIcon && (
+          <NavIcon
+            size={24}
+            strokeWidth={1.8}
+            aria-hidden="true"
             className={`${navItemBaseClass}__icon`}
           />
         )}

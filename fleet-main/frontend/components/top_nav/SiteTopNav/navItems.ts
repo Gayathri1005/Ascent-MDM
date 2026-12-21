@@ -1,11 +1,19 @@
-import { IconNames } from "components/icons";
+import {
+  ChartNoAxesCombined,
+  Download,
+  MonitorSmartphone,
+  Settings,
+  ShieldCheck,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+
 import { IUser } from "interfaces/user";
 import PATHS from "router/paths";
 import URL_PREFIX from "router/url_prefix";
 
 export interface INavItem {
   name: string;
-  icon?: IconNames;
+  icon?: LucideIcon;
   location: {
     regex: RegExp;
     pathname: string;
@@ -38,7 +46,7 @@ export default (
   const navItems: INavItem[] = [
     {
       name: "Hosts",
-      icon: "total-hosts",
+      icon: MonitorSmartphone,
       location: {
         regex: new RegExp(`^${URL_PREFIX}/hosts/`),
         pathname: PATHS.MANAGE_HOSTS,
@@ -47,7 +55,7 @@ export default (
     },
     {
       name: "Controls",
-      icon: "settings",
+      icon: Settings,
       location: {
         regex: new RegExp(`^${URL_PREFIX}/controls/`),
         pathname: PATHS.CONTROLS,
@@ -65,7 +73,7 @@ export default (
     },
     {
       name: "Software",
-      icon: "install",
+      icon: Download,
       location: {
         regex: new RegExp(`^${URL_PREFIX}/software/`),
         pathname: PATHS.SOFTWARE_INVENTORY,
@@ -75,7 +83,7 @@ export default (
     },
     {
       name: "Reports",
-      icon: "query",
+      icon: ChartNoAxesCombined,
       location: {
         regex: new RegExp(`^${URL_PREFIX}/reports/`),
         pathname: PATHS.MANAGE_REPORTS,
@@ -85,7 +93,7 @@ export default (
     },
     {
       name: "Policies",
-      icon: "policy",
+      icon: ShieldCheck,
       location: {
         regex: new RegExp(`^${URL_PREFIX}/(policies)/`),
         pathname: PATHS.MANAGE_POLICIES,

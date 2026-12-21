@@ -32,7 +32,7 @@
     font-size: $large;
 
     .fleeticon {
-      color: $core-fleet-blue;
+      color: $core-fleet-black;
       margin-right: 15px;
     }
 
@@ -85,7 +85,7 @@
       width: 24px;
       height: 24px;
       margin-left: 12px;
-      fill: $ui-gray;
+      fill: $core-fleet-black;
     }
 
     &--active {

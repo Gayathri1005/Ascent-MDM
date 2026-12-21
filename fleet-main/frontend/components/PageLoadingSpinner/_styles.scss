@@ -10,6 +10,11 @@
   justify-content: center;
   pointer-events: none;
 
+  @media (max-width: ($break-xs - 1px)) {
+    left: 0;
+    width: 100vw;
+  }
+
   &--fade {
     animation: fade-in 200ms ease-in;
   }

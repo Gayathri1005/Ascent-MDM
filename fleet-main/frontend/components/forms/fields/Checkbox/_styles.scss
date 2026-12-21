@@ -81,7 +81,7 @@
     outline: none;
 
     svg {
-      outline: 2px solid $ui-fleet-black-75;
+      outline: 2px solid $ui-fleet-black-75-neutral;
       outline-offset: -2px;
       border-radius: $border-radius;
     }
@@ -90,11 +90,11 @@
   &--disabled {
     svg {
       .checkbox-state {
-        stroke: $ui-fleet-black-25;
-        fill: $ui-fleet-black-25;
+        stroke: $core-fleet-black;
+        fill: $core-fleet-black;
       }
       .checkbox-unchecked-state {
-        stroke: $ui-fleet-black-25;
+        stroke: $core-fleet-black;
       }
     }
   }
@@ -110,12 +110,12 @@
 
       svg {
         .checkbox-state {
-          stroke: $ui-fleet-black-25;
-          fill: $ui-fleet-black-25;
+          stroke: $core-fleet-black;
+          fill: $core-fleet-black;
         }
         .checkbox-unchecked-state {
-          stroke: $ui-fleet-black-25;
-          fill: $ui-fleet-black-25;
+          stroke: $core-fleet-black;
+          fill: $core-fleet-black;
         }
       }
 

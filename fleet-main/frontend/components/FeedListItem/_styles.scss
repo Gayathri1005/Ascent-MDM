@@ -47,7 +47,7 @@
     margin-bottom: $pad-large;
 
     &:focus-visible {
-      outline: 2px solid $ui-fleet-black-75;
+      outline: 2px solid $ui-fleet-black-75-neutral;
     }
 
     &:hover,
@@ -94,7 +94,7 @@
     &:hover {
       svg {
         path {
-          fill: $ui-fleet-black-75-over;
+          fill: $core-fleet-black;
         }
       }
     }

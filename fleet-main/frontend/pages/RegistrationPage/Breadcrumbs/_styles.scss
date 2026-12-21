@@ -61,19 +61,19 @@
 
     &--1 {
       &::after {
-        outline: 2px solid $ui-fleet-black-75;
+        outline: 2px solid $ui-fleet-black-75-neutral;
       }
 
       &.registration-breadcrumbs__page--active {
         &::after {
           background-color: transparent;
-          outline: 2px solid $ui-fleet-black-75;
+          outline: 2px solid $ui-fleet-black-75-neutral;
         }
       }
 
       &.registration-breadcrumbs__page--complete {
         &::before {
-          background: $ui-fleet-black-75;
+          background: $ui-fleet-black-75-neutral;
           background-size: auto;
           z-index: 2;
         }
@@ -95,13 +95,13 @@
       &.registration-breadcrumbs__page--active {
         &::after {
           background-color: transparent;
-          outline: 2px solid $ui-fleet-black-75;
+          outline: 2px solid $ui-fleet-black-75-neutral;
         }
       }
 
       &.registration-breadcrumbs__page--complete {
         &::before {
-          background: $ui-fleet-black-75;
+          background: $ui-fleet-black-75-neutral;
           z-index: 2;
         }
 
@@ -126,7 +126,7 @@
       &.registration-breadcrumbs__page--active {
         &::after {
           background-color: transparent;
-          outline: 2px solid $ui-fleet-black-75;
+          outline: 2px solid $ui-fleet-black-75-neutral;
         }
       }
 

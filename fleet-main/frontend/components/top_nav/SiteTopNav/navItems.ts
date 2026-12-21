@@ -5,7 +5,7 @@ import URL_PREFIX from "router/url_prefix";
 
 export interface INavItem {
   name: string;
-  iconName: IconNames;
+  icon?: IconNames;
   location: {
     regex: RegExp;
     pathname: string;
@@ -38,7 +38,7 @@ export default (
   const navItems: INavItem[] = [
     {
       name: "Hosts",
-      iconName: "total-hosts",
+      icon: "total-hosts",
       location: {
         regex: new RegExp(`^${URL_PREFIX}/hosts/`),
         pathname: PATHS.MANAGE_HOSTS,
@@ -47,7 +47,7 @@ export default (
     },
     {
       name: "Controls",
-      iconName: "settings",
+      icon: "settings",
       location: {
         regex: new RegExp(`^${URL_PREFIX}/controls/`),
         pathname: PATHS.CONTROLS,
@@ -65,7 +65,7 @@ export default (
     },
     {
       name: "Software",
-      iconName: "install",
+      icon: "install",
       location: {
         regex: new RegExp(`^${URL_PREFIX}/software/`),
         pathname: PATHS.SOFTWARE_INVENTORY,
@@ -75,7 +75,7 @@ export default (
     },
     {
       name: "Reports",
-      iconName: "query",
+      icon: "query",
       location: {
         regex: new RegExp(`^${URL_PREFIX}/reports/`),
         pathname: PATHS.MANAGE_REPORTS,
@@ -85,7 +85,7 @@ export default (
     },
     {
       name: "Policies",
-      iconName: "policy",
+      icon: "policy",
       location: {
         regex: new RegExp(`^${URL_PREFIX}/(policies)/`),
         pathname: PATHS.MANAGE_POLICIES,

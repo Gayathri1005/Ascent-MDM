@@ -11,7 +11,7 @@ const AdobePlugin = (props: SVGProps<SVGSVGElement>) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" {...props}>
       <path fill="#F9FAFC" d="M0 0h32v32H0z" />
-      <path d={GLYPH} transform={transform} fill="#515774" />
+      <path d={GLYPH} transform={transform} fill="var(--core-fleet-black)" />
     </svg>
   );
 };

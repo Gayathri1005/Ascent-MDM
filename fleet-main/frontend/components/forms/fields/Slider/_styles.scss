@@ -1,6 +1,6 @@
 .fleet-slider {
   transition: background-color 150ms ease-in-out;
-  background-color: $ui-fleet-black-50;
+  background-color: $ui-fleet-black-50-neutral;
   border-radius: 12px;
   cursor: pointer;
   display: inline-block;
@@ -10,7 +10,7 @@
   width: 35px;
 
   &:hover {
-    background-color: $ui-fleet-black-50;
+    background-color: $ui-fleet-black-50-neutral;
   }
 
   &--active {

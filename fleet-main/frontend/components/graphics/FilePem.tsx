@@ -31,7 +31,7 @@ const FilePem = () => {
           height={16.35}
           x={0.25}
           y={18.25}
-          fill="#515774"
+          fill="var(--core-fleet-black)"
           rx={1.75}
         />
         <path

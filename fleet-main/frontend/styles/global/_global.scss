@@ -349,7 +349,7 @@ body.dark-mode .modal__modal_container .button--subdued:hover {
 
 body.dark-mode .checkbox-unchecked-state {
   fill: $core-fleet-white;
-  stroke: $ui-fleet-black-25;
+  stroke: $core-fleet-black;
 }
 
 // react-select v2 (DropdownWrapper) uses inline styles via COLORS proxy,
@@ -447,6 +447,6 @@ body.dark-mode .empty-table__image-wrapper {
 
   // Dark text fills → lighten for contrast on dark bg
   [fill="#8B8FA2" i] {
-    fill: #b3b6c1;
+    fill: $core-fleet-black;
   }
 }

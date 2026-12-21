@@ -25,7 +25,7 @@ const FleetAvatar = ({ className }: IFleetAvatarProps) => {
         cx="16"
         cy="16"
         r="15"
-        stroke={COLORS["ui-fleet-black-25"]}
+        stroke={COLORS["core-fleet-black"]}
         strokeWidth="2"
       />
       <path
@@ -76,7 +76,7 @@ const APIOnlyAvatar = ({ className }: IAPIOnlyAvatar) => {
         cy="16"
         r="15"
         fill="none"
-        stroke={COLORS["ui-fleet-black-25"]}
+        stroke={COLORS["core-fleet-black"]}
         strokeWidth="2"
       />
       <path

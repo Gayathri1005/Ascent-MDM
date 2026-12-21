@@ -28,7 +28,7 @@ const FileMd = () => {
           height={17.091}
           x={0.25}
           y={18.58}
-          fill="#515774"
+          fill="var(--core-fleet-black)"
           rx={1.75}
         />
         <text

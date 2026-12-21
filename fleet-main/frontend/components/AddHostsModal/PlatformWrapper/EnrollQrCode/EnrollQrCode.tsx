@@ -1,12 +1,8 @@
 import { QRCodeSVG } from "qrcode.react";
 import React from "react";
 
-// Pinned to dark-on-light in both themes rather than using the equivalent
-// design tokens, which invert under `body.dark-mode` ($ui-fleet-black-75
-// becomes #bebebf, $ui-off-white becomes #1e2128). Many scanners reject a
-// light-on-dark QR code. These are the same literals the OTA enrollment page
-// hardcodes for the same reason (frontend/templates/enroll-ota.html).
-const FOREGROUND_COLOR = "#515774";
+// Keep the QR foreground dark in both themes; many scanners reject light-on-dark codes.
+const FOREGROUND_COLOR = "#192147";
 const BACKGROUND_COLOR = "#f9fafc";
 
 // Matches the OTA enrollment page. Enroll secrets can be up to 255 characters,

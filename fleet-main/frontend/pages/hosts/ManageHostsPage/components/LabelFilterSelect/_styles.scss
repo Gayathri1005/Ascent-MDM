@@ -35,12 +35,11 @@
 
     &:hover {
       cursor: pointer;
-      border: 1px solid $ui-fleet-black-50;
+      border: 1px solid $ui-fleet-black-50-neutral;
     }
 
     &--is-disabled {
       pointer-events: none;
-      opacity: 0.5;
     }
 
     &--is-focused,

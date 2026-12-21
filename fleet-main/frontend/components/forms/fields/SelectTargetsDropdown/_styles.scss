@@ -15,7 +15,7 @@
 
   .Select.is-focused:not(.is-open) > .Select-control {
     box-shadow: none;
-    border-color: $ui-fleet-black-75; // Override blue border on focus
+    border-color: $ui-fleet-black-75-neutral; // Override blue border on focus
   }
 
   &__select-targets {
@@ -35,7 +35,7 @@
 
     &.is-focused,
     &:hover {
-      border: 1px solid $ui-fleet-black-75;
+      border: 1px solid $ui-fleet-black-75-neutral;
     }
 
     .Select-control {
@@ -210,7 +210,7 @@
           content: "\f049";
           font-size: 180px;
           margin-top: -90px;
-          color: $ui-gray;
+          color: $core-fleet-black;
         }
       }
     }

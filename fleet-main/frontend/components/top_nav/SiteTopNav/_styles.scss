@@ -97,10 +97,10 @@
 
 // Keep the Fleet logo-only and device-user headers on their original top-nav styling.
 .site-nav-content {
-  align-items: center;
-  display: flex;
   flex-grow: 1;
+  display: flex;
   justify-content: space-between;
+  align-items: center;
   padding-left: 2px;
 }
 
@@ -108,25 +108,45 @@
   display: flex;
   height: 50px;
   list-style: none;
+  width: 671px;
   margin: 0;
   padding: 0;
-  width: 671px;
 }
 
 .site-nav-right {
   align-items: center;
   display: flex;
-  gap: $pad-large;
   justify-content: center;
+  gap: $pad-large;
+}
+
+.gitops-mode-indicator__link {
+  text-decoration: none;
+  color: inherit;
+  border-bottom: none;
+
+  .gitops-mode-indicator__content {
+    cursor: pointer;
+  }
+}
+
+.gitops-mode-indicator__content {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: $pad-small;
+  color: $ui-fleet-black-75;
+  font-weight: $regular;
+  font-size: $xxx-small;
+  cursor: default;
 }
 
 .site-nav-item {
   align-items: center;
   cursor: pointer;
   display: flex;
+  align-items: center;
   justify-content: center;
-  position: relative;
-  transition: color 200ms ease-in-out;
 
   a {
     border-bottom: none;
@@ -146,12 +166,12 @@
   }
 
   &__icon {
-    font-size: $large;
-    height: 16px;
-    margin-right: $pad-small;
     position: relative;
-    vertical-align: sub;
+    font-size: $large;
+    margin-right: $pad-small;
     width: 16px;
+    height: 16px;
+    vertical-align: sub;
   }
 
   &__name {
@@ -175,10 +195,11 @@
   }
 
   &__link {
-    color: $site-nav-text;
+    color: $ui-fleet-black-75;
     padding: 15px 24px;
     text-decoration: none;
 
+    // Prevents user menu from overlapping with nav bar buttons
     @media (max-width: 825px) {
       padding: 15px 18px;
     }
@@ -194,15 +215,13 @@
   }
 
   &__logo {
-    align-items: center;
+    text-align: center;
     display: flex;
     justify-content: center;
-    text-align: center;
+    align-items: center;
   }
 
   &--active {
-    background-color: $site-nav-active-bg;
-
     &::after {
       background-color: $nav-active-underline;
       bottom: 0;

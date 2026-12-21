@@ -174,7 +174,7 @@ describe("Button component", () => {
         .getByTestId("plus-icon")
         .querySelector("path")
         ?.getAttribute("fill")
-    ).toContain("ui-fleet-black-75");
+    ).toContain("core-fleet-black");
   });
   it("treats a false child as no label and applies icon-only styling", () => {
     // Callers commonly do `{cond && "Label"}` — a false-y cond means no label.

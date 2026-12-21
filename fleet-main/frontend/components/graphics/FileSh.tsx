@@ -37,7 +37,7 @@ const FileSh = () => {
           height={16.351}
           x={0.25}
           y={18.584}
-          fill="#515774"
+          fill="var(--core-fleet-black)"
           rx={1.75}
         />
         <path

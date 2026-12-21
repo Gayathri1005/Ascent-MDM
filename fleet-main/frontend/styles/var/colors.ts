@@ -21,6 +21,13 @@ const STATIC_COLORS = {
   "core-fleet-blue": "#3E4771",
   "core-fleet-red": "#FF5C83",
   "core-fleet-purple": "#AE6DDF",
+  "site-nav-bg": "#D3E3FD",
+  "site-nav-border": "#E2E4EA",
+  "site-nav-text": "#192147",
+  "site-nav-icon": "#192147",
+  "site-nav-on-hover": "#F4F4F6",
+  "site-nav-active-bg": "transparent",
+  "site-nav-active-text": "#192147",
 
   // ui colors
   "core-vibrant-blue": "#6A67FE",

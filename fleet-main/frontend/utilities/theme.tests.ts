@@ -1,4 +1,4 @@
-import { setThemeMode } from "./theme";
+import { initTheme, setThemeMode } from "./theme";
 
 describe("theme - setThemeMode", () => {
   beforeEach(() => {
@@ -65,5 +65,68 @@ describe("theme - setThemeMode", () => {
 
     setThemeMode("system");
     expect(localStorage.getItem("fleet-theme")).toBeNull();
+  });
+});
+
+describe("theme - system mode", () => {
+  const originalMatchMedia = window.matchMedia;
+  let mediaQuery: MediaQueryList;
+
+  const setSystemPreference = (dark: boolean) => {
+    Object.defineProperty(mediaQuery, "matches", { value: dark });
+    const event = Object.assign(new Event("change"), { matches: dark });
+    mediaQuery.dispatchEvent(event);
+  };
+
+  beforeEach(() => {
+    document.body.className = "";
+    localStorage.clear();
+
+    mediaQuery = Object.assign(new EventTarget(), {
+      matches: false,
+      media: "(prefers-color-scheme: dark)",
+      onchange: null,
+      addListener: jest.fn(),
+      removeListener: jest.fn(),
+    }) as MediaQueryList;
+    window.matchMedia = () => mediaQuery;
+  });
+
+  afterEach(() => {
+    window.matchMedia = originalMatchMedia;
+  });
+
+  it("applies the system preference and follows operating system changes", () => {
+    localStorage.setItem("fleet-theme", "system");
+    document.body.classList.add("dark-mode");
+
+    initTheme();
+
+    expect(document.body.classList.contains("dark-mode")).toBe(false);
+
+    setSystemPreference(true);
+    expect(document.body.classList.contains("dark-mode")).toBe(true);
+
+    setSystemPreference(false);
+    expect(document.body.classList.contains("dark-mode")).toBe(false);
+  });
+
+  it("initializes dark when the operating system is in dark mode", () => {
+    localStorage.setItem("fleet-theme", "system");
+    Object.defineProperty(mediaQuery, "matches", { value: true });
+
+    initTheme();
+
+    expect(document.body.classList.contains("dark-mode")).toBe(true);
+  });
+
+  it("keeps an explicit theme when the operating system preference changes", () => {
+    localStorage.setItem("fleet-theme", "dark");
+
+    initTheme();
+    expect(document.body.classList.contains("dark-mode")).toBe(true);
+
+    setSystemPreference(false);
+    expect(document.body.classList.contains("dark-mode")).toBe(true);
   });
 });

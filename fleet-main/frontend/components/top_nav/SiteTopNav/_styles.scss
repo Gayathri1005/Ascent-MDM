@@ -1,26 +1,123 @@
-.site-nav-content {
+.site-sidebar-nav {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  width: 96px;
+  list-style: none;
+  margin: 0;
+  padding: $pad-medium 0;
+  width: 100%;
+}
+
+.site-sidebar-item {
+  cursor: pointer;
+  position: relative;
+  transition: background-color 200ms ease-in-out;
+  width: 100%;
+
+  a {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: $site-nav-on-hover;
+  }
+
+  &__icon {
+    display: flex;
+    height: 24px;
+    justify-content: center;
+    margin-bottom: $pad-xsmall;
+    width: 24px;
+
+    svg {
+      height: 24px;
+      width: 24px;
+    }
+  }
+
+  &__name {
+    align-items: center;
+    display: inline-flex;
+    flex-direction: column;
+    font-size: $x-small;
+    font-weight: $regular;
+    text-align: center;
+    text-decoration: none;
+
+    &:before {
+      content: attr(data-text);
+      font-weight: $bold;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+      visibility: hidden;
+    }
+  }
+
+  &__link {
+    align-items: center;
+    box-sizing: border-box;
+    color: $site-nav-text;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 76px;
+    padding: $pad-small $pad-xsmall;
+    text-decoration: none;
+    width: 100%;
+
+    &:focus-visible {
+      outline-offset: -3px;
+      border-radius: $border-radius-medium;
+    }
+  }
+
+  &--active {
+    background-color: $site-nav-active-bg;
+
+    &::after {
+      background-color: $nav-active-underline;
+      content: "";
+      height: 100%;
+      left: 0;
+      position: absolute;
+      top: 0;
+      width: 3px;
+    }
+
+    .site-sidebar-item__name {
+      font-weight: $bold;
+    }
+
+    .site-sidebar-item__link {
+      color: $site-nav-active-text;
+    }
+  }
+}
+
+// Keep the Fleet logo-only and device-user headers on their original top-nav styling.
+.site-nav-content {
+  flex-grow: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 2px;
 }
 
 .site-nav-left {
+  display: flex;
+  height: 50px;
   list-style: none;
-  width: 100%;
+  width: 671px;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
 }
 
 .site-nav-right {
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: $pad-medium;
-  margin-top: auto;
-  padding: $pad-medium;
+  display: flex;
+  justify-content: center;
+  gap: $pad-large;
 }
 
 .gitops-mode-indicator__link {
@@ -45,20 +142,18 @@
 }
 
 .site-nav-item {
-  position: relative;
-  transition: color 200ms ease-in-out;
+  align-items: center;
   cursor: pointer;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  width: 100%;
+  justify-content: center;
 
   a {
     border-bottom: none;
   }
 
   &:not(.dup-org-logo):hover {
-    background-color: $ui-fleet-black-5;
+    background-color: $site-nav-on-hover;
   }
 
   &--multiple.site-nav-item--active {
@@ -72,73 +167,77 @@
 
   &__icon {
     position: relative;
-    margin-right: 0;
-    width: 24px;
-    height: 24px;
-
-    svg {
-      width: 24px;
-      height: 24px;
-    }
+    font-size: $large;
+    margin-right: $pad-small;
+    width: 16px;
+    height: 16px;
+    vertical-align: sub;
   }
 
   &__name {
+    align-items: center;
     display: inline-flex;
     flex-direction: column;
-    align-items: center;
+    font-size: $x-small;
+    font-weight: $regular;
     text-decoration: none;
     vertical-align: middle;
-    font-weight: $regular;
-    font-size: $x-small;
 
-    // Bolding text when the button is active causes a layout shift
-    // so we add a hidden pseudo element with the same text string
     &:before {
       content: attr(data-text);
-      height: 0;
-      visibility: hidden;
-      overflow: hidden;
-      user-select: none;
-      pointer-events: none;
       font-weight: $bold;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+      user-select: none;
+      visibility: hidden;
     }
   }
 
   &__link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: $pad-small;
-    color: #192147;
-    padding: 14px 6px;
+    color: $ui-fleet-black-75;
+    padding: 15px 24px;
     text-decoration: none;
-    width: 100%;
-    min-height: 84px;
-    box-sizing: border-box;
-    text-align: center;
+
+    // Prevents user menu from overlapping with nav bar buttons
+    @media (max-width: 825px) {
+      padding: 15px 18px;
+    }
 
     &:focus-visible {
-      outline-offset: -3px; // Cleaner when tabbing
+      outline-offset: -3px;
       border-radius: $border-radius-medium;
     }
   }
 
-  &--active {
-    background-color: $ui-fleet-black-5;
+  &__logo-wrapper {
+    overflow: hidden;
+  }
 
+  &__logo {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &--active {
     &::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 3px;
-      height: 100%;
       background-color: $nav-active-underline;
+      bottom: 0;
+      content: "";
+      height: 1px;
+      left: 0;
+      position: absolute;
+      width: 100%;
     }
 
     .site-nav-item__name {
       font-weight: $bold;
+    }
+
+    .site-nav-item__link {
+      color: $site-nav-active-text;
     }
   }
 }

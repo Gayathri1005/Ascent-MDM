@@ -13,6 +13,10 @@ jest.mock("components/top_nav/SiteTopNav", () => ({
   __esModule: true,
   default: () => <div>site top nav</div>,
 }));
+jest.mock("components/top_nav/SiteHeader", () => ({
+  __esModule: true,
+  default: () => <div>site header</div>,
+}));
 jest.mock("components/top_nav/LogoOnlyNav", () => ({
   __esModule: true,
   default: () => <div>logo only nav</div>,
@@ -52,6 +56,7 @@ describe("ErrorPageLayout", () => {
       </ErrorPageLayout>
     );
 
+    expect(screen.getByText("site header")).toBeInTheDocument();
     expect(screen.getByText("site top nav")).toBeInTheDocument();
     expect(screen.queryByText("logo only nav")).not.toBeInTheDocument();
   });

@@ -95,7 +95,6 @@ const CoreLayout = ({ children, router, location }: ICoreLayoutProps) => {
       <div className="core-layout__body">
         <nav className="site-nav-container">
           <SiteTopNav
-            config={config}
             currentUser={currentUser}
             location={location}
             onLogoutUser={onLogoutUser}

@@ -68,14 +68,15 @@ export const setThemeMode = (mode: ThemeMode): void => {
 
 export const initTheme = (): void => {
   const mode = getThemeMode();
-  if (resolveDark(mode)) {
-    document.body.classList.add("dark-mode");
-  }
+  document.body.classList.toggle("dark-mode", resolveDark(mode));
 
   // Follow OS theme changes live — but only while the user is on "system".
   // Once they've picked light or dark explicitly, their choice sticks
   // regardless of what the OS does.
-  if (typeof window !== "undefined" && window.matchMedia) {
+  if (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function"
+  ) {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     media.addEventListener("change", (e) => {
       if (getThemeMode() !== "system") return;

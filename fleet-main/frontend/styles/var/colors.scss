@@ -37,7 +37,13 @@
   --core-vibrant-red: #ff5c83;
   --core-fleet-purple: #ae6ddf;
   --core-dark-blue-grey: #506e92;
-  --site-nav-on-hover: #0e1533;
+  --site-nav-bg: #d3e3fd;
+  --site-nav-border: #e2e4ea;
+  --site-nav-text: #192147;
+  --site-nav-icon: #192147;
+  --site-nav-on-hover: #f4f4f6;
+  --site-nav-active-bg: transparent;
+  --site-nav-active-text: #192147;
 
   // UI
   --ui-fleet-blue-10: #f9fafc;
@@ -144,7 +150,13 @@ body.dark-mode {
   --core-vibrant-red: #ff7a9a;
   --core-fleet-purple: #c08ae8;
   --core-dark-blue-grey: #6e8eaf;
-  --site-nav-on-hover: #252830;
+  --site-nav-bg: #151a2d;
+  --site-nav-border: #30384a;
+  --site-nav-text: #e5e7eb;
+  --site-nav-icon: #cbd5e1;
+  --site-nav-on-hover: #263653;
+  --site-nav-active-bg: #263653;
+  --site-nav-active-text: #ffffff;
 
   // UI
   --ui-fleet-blue-10: #1e2128;
@@ -250,7 +262,13 @@ $core-vibrant-blue: var(--core-vibrant-blue);
 $core-vibrant-red: var(--core-vibrant-red);
 $core-fleet-purple: var(--core-fleet-purple);
 $core-dark-blue-grey: var(--core-dark-blue-grey);
+$site-nav-bg: var(--site-nav-bg);
+$site-nav-border: var(--site-nav-border);
+$site-nav-text: var(--site-nav-text);
+$site-nav-icon: var(--site-nav-icon);
 $site-nav-on-hover: var(--site-nav-on-hover);
+$site-nav-active-bg: var(--site-nav-active-bg);
+$site-nav-active-text: var(--site-nav-active-text);
 
 // UI
 $ui-fleet-blue-10: var(--ui-fleet-blue-10);
@@ -319,7 +337,6 @@ $static-white: #e8eaf0;
 $static-black: #192147;
 $dark-mode-table-header: #282c33;
 $dark-mode-table-row: #1f2229;
-$dark-mode-nav-hover: #1f2228;
 $logo-preview-light: #ffffff;
 $logo-preview-dark: #1a1c21;
 

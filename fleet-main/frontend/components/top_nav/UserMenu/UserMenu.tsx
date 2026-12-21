@@ -47,7 +47,7 @@ const CustomDropdownIndicator = (
     <components.DropdownIndicator {...props} className={baseClass}>
       <Icon
         name="chevron-down"
-        color="ui-fleet-black-75"
+        color="site-nav-icon"
         className={`${baseClass}__icon`}
       />
     </components.DropdownIndicator>

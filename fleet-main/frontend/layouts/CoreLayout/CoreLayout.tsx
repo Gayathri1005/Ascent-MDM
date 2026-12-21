@@ -3,6 +3,7 @@ import React, { useContext } from "react";
 import { InjectedRouter } from "react-router";
 
 import CommandPalette from "components/CommandPalette";
+import SiteHeader from "components/top_nav/SiteHeader";
 import SiteTopNav from "components/top_nav/SiteTopNav";
 import { AppContext } from "context/app";
 import UnsupportedScreenSize from "layouts/UnsupportedScreenSize";
@@ -48,16 +49,21 @@ const CoreLayout = ({ children, router, location }: ICoreLayoutProps) => {
       {shouldShowUnsupportedScreen(location.pathname) && (
         <UnsupportedScreenSize />
       )}
-      <nav className="site-nav-container">
-        <SiteTopNav
-          config={config}
-          currentUser={currentUser}
-          location={location}
-          onLogoutUser={onLogoutUser}
-          onUserMenuItemClick={onUserMenuItemClick}
-        />
-      </nav>
-      <div className={coreWrapperClassnames}>{children}</div>
+      <SiteHeader
+        config={config}
+        currentUser={currentUser}
+        onLogoutUser={onLogoutUser}
+        onUserMenuItemClick={onUserMenuItemClick}
+      />
+      <div className="app-content-layout">
+        <nav className="site-sidebar-container" aria-label="Primary navigation">
+          <SiteTopNav
+            currentUser={currentUser}
+            location={location}
+          />
+        </nav>
+        <main className={coreWrapperClassnames}>{children}</main>
+      </div>
     </div>
   );
 };

@@ -1,8 +1,6 @@
 import { screen } from "@testing-library/react";
-import { noop } from "lodash";
 import React from "react";
 
-import createMockConfig from "__mocks__/configMock";
 import createMockTeam from "__mocks__/teamMock";
 import createMockUser from "__mocks__/userMock";
 import { createCustomRenderer } from "test/test-utils";
@@ -36,11 +34,8 @@ describe("SiteTopNav - component", () => {
 
     render(
       <SiteTopNav
-        config={createMockConfig()}
         currentUser={createMockUser()}
         location={urlLocation}
-        onLogoutUser={noop}
-        onUserMenuItemClick={noop}
       />
     );
 
@@ -49,6 +44,11 @@ describe("SiteTopNav - component", () => {
     expect(screen.getByText(/software/i)).toBeInTheDocument();
     expect(screen.getByText(/reports/i)).toBeInTheDocument();
     expect(screen.getByText(/policies/i)).toBeInTheDocument();
+    expect(screen.getByTestId("total-hosts-icon")).toBeInTheDocument();
+    expect(screen.getByTestId("settings-icon")).toBeInTheDocument();
+    expect(screen.getByTestId("install-icon")).toBeInTheDocument();
+    expect(screen.getByTestId("query-icon")).toBeInTheDocument();
+    expect(screen.getByTestId("policy-icon")).toBeInTheDocument();
   });
 
   it("renders correct navigation for free global maintainer", () => {
@@ -63,14 +63,11 @@ describe("SiteTopNav - component", () => {
 
     render(
       <SiteTopNav
-        config={createMockConfig()}
         currentUser={createMockUser({
           role: "maintainer",
           global_role: "maintainer",
         })}
         location={urlLocation}
-        onLogoutUser={noop}
-        onUserMenuItemClick={noop}
       />
     );
 
@@ -92,14 +89,11 @@ describe("SiteTopNav - component", () => {
 
     render(
       <SiteTopNav
-        config={createMockConfig()}
         currentUser={createMockUser({
           role: "observer",
           global_role: "observer",
         })}
         location={urlLocation}
-        onLogoutUser={noop}
-        onUserMenuItemClick={noop}
       />
     );
 
@@ -123,11 +117,8 @@ describe("SiteTopNav - component", () => {
 
     render(
       <SiteTopNav
-        config={createMockConfig()}
         currentUser={createMockUser()}
         location={urlLocation}
-        onLogoutUser={noop}
-        onUserMenuItemClick={noop}
       />
     );
 
@@ -150,14 +141,11 @@ describe("SiteTopNav - component", () => {
 
     render(
       <SiteTopNav
-        config={createMockConfig()}
         currentUser={createMockUser({
           role: "maintainer",
           global_role: "maintainer",
         })}
         location={urlLocation}
-        onLogoutUser={noop}
-        onUserMenuItemClick={noop}
       />
     );
 
@@ -179,14 +167,11 @@ describe("SiteTopNav - component", () => {
 
     render(
       <SiteTopNav
-        config={createMockConfig()}
         currentUser={createMockUser({
           role: "observer",
           global_role: "observer",
         })}
         location={urlLocation}
-        onLogoutUser={noop}
-        onUserMenuItemClick={noop}
       />
     );
 
@@ -210,14 +195,11 @@ describe("SiteTopNav - component", () => {
 
     render(
       <SiteTopNav
-        config={createMockConfig()}
         currentUser={createMockUser({
           global_role: "",
           fleets: [createMockTeam({ role: "admin" })],
         })}
         location={urlLocation}
-        onLogoutUser={noop}
-        onUserMenuItemClick={noop}
       />
     );
 
@@ -240,14 +222,11 @@ describe("SiteTopNav - component", () => {
 
     render(
       <SiteTopNav
-        config={createMockConfig()}
         currentUser={createMockUser({
           role: "maintainer",
           global_role: "",
         })}
         location={urlLocation}
-        onLogoutUser={noop}
-        onUserMenuItemClick={noop}
       />
     );
 
@@ -269,14 +248,11 @@ describe("SiteTopNav - component", () => {
 
     render(
       <SiteTopNav
-        config={createMockConfig()}
         currentUser={createMockUser({
           role: "observer",
           global_role: "",
         })}
         location={urlLocation}
-        onLogoutUser={noop}
-        onUserMenuItemClick={noop}
       />
     );
 
@@ -295,11 +271,8 @@ describe("SiteTopNav - component", () => {
       });
       render(
         <SiteTopNav
-          config={createMockConfig()}
           currentUser={createMockUser()}
           location={{ pathname, query }}
-          onLogoutUser={noop}
-          onUserMenuItemClick={noop}
         />
       );
       return screen.getByRole("link", { name: "Hosts" });
